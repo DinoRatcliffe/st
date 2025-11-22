@@ -5,8 +5,8 @@
  *
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font = "Liberation Mono:pixelsize=12:antialias=true:autohint=true";
-static int borderpx = 2;
+static char *font = "BerkeleyMono:pixelsize=20:antialias=true:autohint=true";
+static int borderpx = 20;
 
 /*
  * What program is execed by st depends of these precedence rules:
@@ -95,27 +95,29 @@ unsigned int tabspaces = 8;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 normal colors */
-	"black",
-	"red3",
-	"green3",
-	"yellow3",
-	"blue2",
-	"magenta3",
-	"cyan3",
-	"gray90",
-
-	/* 8 bright colors */
-	"gray50",
-	"red",
-	"green",
-	"yellow",
-	"#5c5cff",
-	"magenta",
-	"cyan",
-	"white",
-
-	[255] = 0,
+    /* 8 normal colors */
+    [0] = "#161616", /* black   */
+    [1] = "#0f62fe", /* red     */
+    [2] = "#be95ff", /* green   */
+    [3] = "#42be65", /* yellow  */
+    [4] = "#ee5396", /* blue    */
+    [5] = "#ffab91", /* magenta */
+    [6] = "#ff7eb6", /* cyan    */
+    [7] = "#90a4ae", /* white   */
+                                  
+    /* 8 bright colors */
+    [8]  = "#262626", /* black   */
+    [9]  = "#0f62fe", /* red     */
+    [10] = "#be95ff", /* green   */
+    [11] = "#42be65", /* yellow  */
+    [12] = "#ee5396", /* blue    */
+    [13] = "#ffab91", /* magenta */
+    [14] = "#08bdba", /* cyan    */
+    [15] = "#525252", /* white   */
+                                   
+    /* special colors */
+    [256] = "#161616", /* background */
+    [257] = "#fafafa", /* foreground */
 
 	/* more colors can be added after 255 to use with DefaultXX */
 	"#cccccc",
@@ -127,12 +129,20 @@ static const char *colorname[] = {
 
 /*
  * Default colors (colorname index)
- * foreground, background, cursor, reverse cursor
+ * foreground, background, cursor
  */
-unsigned int defaultfg = 258;
-unsigned int defaultbg = 259;
-unsigned int defaultcs = 256;
+unsigned int defaultfg = 257;
+unsigned int defaultbg = 256;
+unsigned int defaultcs = 257;
 static unsigned int defaultrcs = 257;
+
+/*
+ * Colors used, when the specific fg == defaultfg. So in reverse mode this
+ * will reverse too. Another logic would only make the simple feature too
+ * complex.
+ */
+unsigned int defaultitalic = 7;
+unsigned int defaultunderline = 7;
 
 /*
  * Default shape of cursor
@@ -141,7 +151,9 @@ static unsigned int defaultrcs = 257;
  * 6: Bar ("|")
  * 7: Snowman ("☃")
  */
-static unsigned int cursorshape = 2;
+//static unsigned int cursorshape = 2;
+static unsigned int cursorstyle = 1;
+static Rune stcursor = 0x2603; /* snowman ("☃") */
 
 /*
  * Default columns and rows numbers
